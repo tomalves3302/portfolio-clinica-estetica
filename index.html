@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clínica Lumina Estética — Tratamentos faciais e corporais com tecnologia avançada. Agende sua avaliação gratuita em São Paulo.">
+  <meta property="og:title" content="Clínica Lumina | Sua Transformação Começa Aqui">
+  <meta property="og:description" content="Resultados visíveis desde a 1ª sessão. Mais de 3.200 pacientes transformadas em SP.">
+  <meta property="og:type" content="website">
+  <title>Clínica Lumina Estética | Avaliação Gratuita · São Paulo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #faf9f7; color: #2c2620; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+    input, textarea, select { font-family: inherit; }
+
+    :root {
+      --rose: #c9837a; --rose-lt: #e8b4ae; --rose-bg: #fdf2f0;
+      --sage: #7a9e8e; --sage-lt: #a8c4b8; --sage-bg: #f0f6f3;
+      --cream: #faf9f7; --cream2: #f5f2ee; --cream3: #ece8e2;
+      --ink: #2c2620; --ink2: #4a4238; --ink3: #7a7268; --ink4: #aaa098;
+      --white: #ffffff; --border: rgba(44,38,32,.09);
+      --shadow-sm: 0 2px 12px rgba(44,38,32,.06);
+      --shadow-md: 0 6px 28px rgba(44,38,32,.10);
+      --shadow-lg: 0 16px 56px rgba(44,38,32,.13);
+      --radius: 14px; --radius-lg: 24px; --radius-xl: 40px; --pill: 9999px;
+      --container: 1200px; --pad: clamp(1rem,5vw,2rem); --section: clamp(4rem,9vw,6.5rem);
+    }
+
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--pad); }
+    .section { padding-block: var(--section); }
+    .bg-cream2 { background: var(--cream2); }
+    .bg-rose { background: var(--rose-bg); }
+
+    .display { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5.5vw,4rem); font-weight:700; line-height:1.1; color:var(--ink); }
+    .display em { font-style:italic; color:var(--rose); }
+    .h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.7rem,4vw,2.8rem); font-weight:700; line-height:1.18; color:var(--ink); }
+    .h2 em { font-style:italic; color:var(--rose); }
+    .eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--rose); }
+    .eyebrow::before { content:''; width:18px; height:1px; background:var(--rose); }
+    .body-lg { font-size:clamp(.95rem,2vw,1.08rem); color:var(--ink3); line-height:1.72; }
+
+    .btn-rose { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; background:var(--rose); color:#fff; font-size:clamp(.88rem,1.8vw,1rem); font-weight:600; padding:1rem 2.4rem; border-radius:var(--pill); border:none; cursor:pointer; text-decoration:none; transition:background .2s,transform .15s,box-shadow .2s; box-shadow:0 4px 24px rgba(201,131,122,.28); width:100%; max-width:400px; }
+    .btn-rose:hover { background:#b87068; transform:translateY(-2px); box-shadow:0 8px 32px rgba(201,131,122,.38); }
+    .btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; background:transparent; color:var(--rose); font-size:.9rem; font-weight:600; padding:.9rem 2.2rem; border-radius:var(--pill); border:1.5px solid var(--rose-lt); cursor:pointer; text-decoration:none; transition:background .2s,border-color .2s; width:100%; max-width:400px; }
+    .btn-outline:hover { background:var(--rose-bg); border-color:var(--rose); }
+    @media(min-width:600px){ .btn-rose,.btn-outline{width:auto;} }
+    .micro { font-size:.78rem; color:var(--ink4); margin-top:.5rem; display:flex; align-items:center; justify-content:center; gap:.3rem; }
+
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .6s ease,transform .6s ease; }
+    .reveal.in { opacity:1; transform:none; }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+
+    /* Whatsapp */
+    .wa-float { position:fixed; bottom:1.5rem; right:1.5rem; z-index:200; background:#25d366; color:#fff; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,.38); transition:transform .2s; text-decoration:none; }
+    .wa-float:hover { transform:scale(1.1); }
+    .wa-float svg { width:28px; height:28px; fill:#fff; }
+    .wa-tip { position:absolute; right:68px; background:var(--white); color:var(--ink); font-size:.78rem; font-weight:600; padding:.4rem .85rem; border-radius:var(--pill); box-shadow:var(--shadow-md); white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .2s; }
+    .wa-float:hover .wa-tip { opacity:1; }
+
+    /* Navbar */
+    .navbar { position:sticky; top:0; z-index:100; background:rgba(250,249,247,.94); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; height:68px; gap:1rem; }
+    .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:.5rem; }
+    .nav-logo-mark { width:30px; height:30px; background:var(--rose-bg); border:1px solid var(--rose-lt); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.9rem; }
+    .nav-links { display:none; gap:2rem; }
+    @media(min-width:900px){ .nav-links{display:flex;} }
+    .nav-links a { font-size:.85rem; font-weight:500; color:var(--ink3); transition:color .2s; }
+    .nav-links a:hover { color:var(--rose); }
+    .nav-cta { background:var(--rose); color:#fff; font-size:.82rem; font-weight:600; padding:.6rem 1.4rem; border-radius:var(--pill); transition:background .2s,transform .15s; white-space:nowrap; }
+    .nav-cta:hover { background:#b87068; transform:translateY(-1px); }
+
+    /* Hero */
+    .hero { padding-block:clamp(3rem,8vw,5.5rem); background:var(--white); position:relative; overflow:hidden; }
+    .hero::after { content:''; position:absolute; top:-180px; right:-180px; width:560px; height:560px; background:radial-gradient(circle,var(--rose-bg) 0%,transparent 70%); pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns:1fr; gap:3rem; align-items:center; }
+    @media(min-width:1024px){ .hero-grid{grid-template-columns:55% 1fr; gap:4rem;} }
+    .hero-content { position:relative; z-index:1; }
+    .hero-rating { display:inline-flex; align-items:center; gap:.5rem; background:var(--rose-bg); border:1px solid var(--rose-lt); border-radius:var(--pill); padding:.35rem 1rem; font-size:.78rem; font-weight:500; color:var(--rose); margin-bottom:1.5rem; }
+    .hero-stars { letter-spacing:1px; font-size:.85rem; }
+    .hero-actions { display:flex; flex-direction:column; align-items:flex-start; gap:.75rem; margin-top:2rem; }
+    .hero-stats { display:flex; align-items:center; gap:1.5rem; margin-top:2rem; padding-top:2rem; border-top:1px solid var(--border); flex-wrap:wrap; }
+    .stat-item { text-align:center; }
+    .stat-num { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--ink); line-height:1; }
+    .stat-lbl { font-size:.72rem; color:var(--ink4); margin-top:.2rem; }
+    .stat-sep { width:1px; height:36px; background:var(--border); }
+
+    /* Clinic mockup card */
+    .hero-visual { position:relative; z-index:1; }
+    .clinic-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-lg); }
+    .card-header { background:linear-gradient(135deg,var(--rose-bg) 0%,var(--sage-bg) 100%); height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .card-header::before { content:''; position:absolute; top:-40px; right:-40px; width:200px; height:200px; background:radial-gradient(circle,rgba(201,131,122,.18) 0%,transparent 70%); }
+    .card-header::after { content:''; position:absolute; bottom:-30px; left:-30px; width:180px; height:180px; background:radial-gradient(circle,rgba(122,158,142,.15) 0%,transparent 70%); }
+    .ba-wrap { display:flex; border-radius:var(--radius); overflow:hidden; width:78%; position:relative; z-index:1; }
+    .ba-side { flex:1; height:160px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:.75rem; position:relative; }
+    .ba-before { background:linear-gradient(160deg,#e8d8d4 0%,#d4b8b2 100%); }
+    .ba-after  { background:linear-gradient(160deg,#d4e8de 0%,#b2d4c4 100%); }
+    .ba-lbl { font-size:.65rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(44,38,32,.55); background:rgba(255,255,255,.7); border-radius:var(--pill); padding:.15rem .6rem; }
+    .ba-line { position:absolute; top:0; left:50%; width:2px; height:100%; background:#fff; z-index:2; }
+    .ba-ico { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:28px; height:28px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; color:var(--rose); box-shadow:var(--shadow-sm); z-index:3; }
+    .face-b { width:70px; height:70px; border-radius:50%; background:linear-gradient(160deg,#c8a8a0 0%,#b89088 100%); margin-bottom:.75rem; position:relative; }
+    .face-b::after { content:''; position:absolute; top:15px; left:12px; width:46px; height:28px; border-radius:50%; background:rgba(160,100,88,.25); }
+    .face-a { width:70px; height:70px; border-radius:50%; background:linear-gradient(160deg,#a8c8b8 0%,#88b0a0 100%); margin-bottom:.75rem; position:relative; }
+    .face-a::after { content:'✦'; position:absolute; top:-8px; right:-8px; font-size:.7rem; color:var(--rose); }
+    .card-body { padding:1.25rem 1.5rem; }
+    .card-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .treat-badge { display:flex; align-items:center; gap:.5rem; background:var(--rose-bg); border-radius:var(--pill); padding:.45rem 1rem; font-size:.78rem; font-weight:600; color:var(--rose); }
+    .open-badge { display:flex; align-items:center; gap:.4rem; font-size:.72rem; font-weight:500; color:#2eac6c; background:#f0faf5; border:1px solid rgba(46,172,108,.2); border-radius:var(--pill); padding:.3rem .75rem; }
+    .open-dot { width:6px; height:6px; background:#2eac6c; border-radius:50%; animation:blink 2s infinite; }
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+    .time-row { display:flex; gap:.5rem; margin-top:.85rem; }
+    .tchip { background:var(--cream2); border:1px solid var(--border); border-radius:var(--pill); padding:.3rem .75rem; font-size:.72rem; font-weight:500; color:var(--ink3); }
+    .tchip.on { background:var(--rose); border-color:var(--rose); color:#fff; }
+
+    /* Proof bar */
+    .proof-bar { background:var(--ink); padding:1.5rem 0; }
+    .proof-items { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:1rem 2.5rem; }
+    .proof-item { display:flex; align-items:center; gap:.65rem; color:rgba(255,255,255,.7); font-size:.85rem; }
+    .proof-num { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:700; color:#fff; }
+    .psep { width:1px; height:28px; background:rgba(255,255,255,.12); display:none; }
+    @media(min-width:600px){ .psep{display:block;} }
+
+    /* Treatments */
+    .treat-hdr { max-width:580px; margin-inline:auto; text-align:center; }
+    .treat-grid { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:3rem; }
+    @media(min-width:640px){ .treat-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(min-width:1024px){ .treat-grid{grid-template-columns:repeat(3,1fr);} }
+    .treat-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem 1.5rem; transition:transform .2s,box-shadow .2s; position:relative; overflow:hidden; }
+    .treat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--rose-lt),var(--rose)); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+    .treat-card:hover::before { transform:scaleX(1); }
+    .treat-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+    .ttag { display:inline-flex; align-items:center; gap:.3rem; background:var(--rose-bg); color:var(--rose); font-size:.68rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; padding:.25rem .7rem; border-radius:var(--pill); margin-bottom:1rem; }
+    .ticon { font-size:1.8rem; margin-bottom:.85rem; display:block; }
+    .tname { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:700; color:var(--ink); margin-bottom:.45rem; }
+    .tdesc { font-size:.85rem; color:var(--ink3); line-height:1.6; margin-bottom:1rem; }
+    .ttime { font-size:.75rem; color:var(--ink4); }
+
+    /* Steps */
+    .steps-hdr { max-width:560px; margin-inline:auto; text-align:center; }
+    .steps-grid { display:grid; grid-template-columns:1fr; gap:1.5rem; margin-top:3rem; }
+    @media(min-width:768px){
+      .steps-grid { grid-template-columns:repeat(4,1fr); position:relative; }
+      .steps-grid::before { content:''; position:absolute; top:24px; left:calc(12.5% + 16px); right:calc(12.5% + 16px); height:1px; background:linear-gradient(90deg,var(--rose-lt),var(--sage-lt),var(--rose-lt)); opacity:.5; }
+    }
+    .step-item { display:flex; flex-direction:column; align-items:center; text-align:center; gap:.85rem; }
+    .step-circle { width:48px; height:48px; background:var(--rose-bg); border:1.5px solid var(--rose-lt); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:700; color:var(--rose); flex-shrink:0; }
+    .step-title { font-weight:600; font-size:.9rem; color:var(--ink); }
+    .step-desc { font-size:.82rem; color:var(--ink3); line-height:1.6; }
+
+    /* Testimonials */
+    .testi-hdr { max-width:560px; margin-inline:auto; text-align:center; }
+    .testi-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:3rem; }
+    @media(min-width:768px){ .testi-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(min-width:1024px){ .testi-grid{grid-template-columns:repeat(3,1fr);} }
+    .testi-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; display:flex; flex-direction:column; gap:.9rem; }
+    .testi-stars { font-size:.95rem; color:var(--rose); letter-spacing:2px; }
+    .testi-text { font-size:.875rem; color:var(--ink2); line-height:1.72; font-style:italic; flex:1; }
+    .testi-result { background:var(--sage-bg); border:1px solid rgba(122,158,142,.2); border-radius:8px; padding:.45rem .85rem; font-size:.74rem; font-weight:600; color:var(--sage); display:inline-flex; align-items:center; gap:.35rem; }
+    .testi-author { display:flex; align-items:center; gap:.85rem; }
+    .testi-ava { width:44px; height:44px; border-radius:50%; background:var(--rose-bg); border:2px solid var(--rose-lt); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:700; color:var(--rose); flex-shrink:0; }
+    .testi-name { font-weight:600; font-size:.85rem; color:var(--ink); }
+    .testi-role { font-size:.74rem; color:var(--ink4); }
+
+    /* Team */
+    .team-hdr { max-width:560px; margin-inline:auto; text-align:center; }
+    .team-grid { display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:3rem; }
+    @media(min-width:640px){ .team-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(min-width:1024px){ .team-grid{grid-template-columns:repeat(4,1fr);} }
+    .team-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; text-align:center; }
+    .team-photo { width:80px; height:80px; border-radius:50%; margin-inline:auto; margin-bottom:1rem; border:3px solid var(--rose-bg); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--rose); background:var(--rose-bg); }
+    .team-name { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:700; color:var(--ink); margin-bottom:.2rem; }
+    .team-role { font-size:.78rem; color:var(--rose); font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.5rem; }
+    .team-crm { font-size:.75rem; color:var(--ink4); }
+    .team-tags { display:flex; flex-wrap:wrap; gap:.35rem; justify-content:center; margin-top:.85rem; }
+    .stag { background:var(--cream2); border-radius:var(--pill); padding:.2rem .65rem; font-size:.68rem; font-weight:500; color:var(--ink3); }
+
+    /* Booking */
+    .booking-section { background:var(--ink); color:#fff; }
+    .booking-grid { display:grid; grid-template-columns:1fr; gap:3rem; align-items:start; }
+    @media(min-width:1024px){ .booking-grid{grid-template-columns:1fr 1fr;} }
+    .book-eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--rose-lt); }
+    .book-eyebrow::before { content:''; width:18px; height:1px; background:var(--rose-lt); }
+    .book-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; line-height:1.15; color:#fff; margin-top:.75rem; }
+    .book-title em { font-style:italic; color:var(--rose-lt); }
+    .book-perks { display:flex; flex-direction:column; gap:.7rem; margin-top:1.25rem; }
+    .book-perk { display:flex; align-items:center; gap:.75rem; font-size:.9rem; color:rgba(255,255,255,.75); }
+    .pchk { width:22px; height:22px; background:rgba(201,131,122,.2); border:1px solid rgba(201,131,122,.35); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--rose-lt); font-size:.8rem; font-weight:700; flex-shrink:0; }
+    .book-urgency { background:rgba(201,131,122,.12); border:1px solid rgba(201,131,122,.25); border-radius:var(--radius); padding:.85rem 1.15rem; font-size:.82rem; color:var(--rose-lt); display:flex; align-items:center; gap:.6rem; margin-top:1.25rem; }
+
+    /* Form */
+    .bform { background:var(--white); border-radius:var(--radius-xl); padding:2rem; box-shadow:var(--shadow-lg); }
+    .ftitle { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:700; color:var(--ink); margin-bottom:.35rem; }
+    .fsub { font-size:.82rem; color:var(--ink3); margin-bottom:1.5rem; }
+    .ffield { margin-bottom:1rem; }
+    .flabel { display:block; font-size:.78rem; font-weight:600; color:var(--ink2); margin-bottom:.4rem; }
+    .finput { width:100%; background:var(--cream); border:1.5px solid var(--border); border-radius:10px; padding:.8rem 1rem; font-size:.9rem; color:var(--ink); outline:none; transition:border-color .2s,box-shadow .2s; }
+    .finput:focus { border-color:var(--rose-lt); box-shadow:0 0 0 3px rgba(201,131,122,.12); }
+    .finput::placeholder { color:var(--ink4); }
+    .frow { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; }
+    .fselect { width:100%; background:var(--cream); border:1.5px solid var(--border); border-radius:10px; padding:.8rem 1rem; font-size:.9rem; color:var(--ink); outline:none; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7268' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 1rem center; cursor:pointer; transition:border-color .2s; }
+    .fselect:focus { border-color:var(--rose-lt); outline:none; }
+    .fsubmit { width:100%; background:var(--rose); color:#fff; font-size:1rem; font-weight:600; padding:1rem; border-radius:var(--pill); border:none; cursor:pointer; transition:background .2s,transform .15s,box-shadow .2s; box-shadow:0 4px 24px rgba(201,131,122,.28); margin-top:.5rem; }
+    .fsubmit:hover { background:#b87068; transform:translateY(-2px); }
+    .fmicro { font-size:.74rem; color:var(--ink4); text-align:center; margin-top:.65rem; }
+    .fsuccess { display:none; text-align:center; padding:2rem 1rem; }
+    .fsuccess-icon { font-size:3rem; margin-bottom:1rem; }
+    .fsuccess h3 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--ink); margin-bottom:.5rem; }
+    .fsuccess p { font-size:.875rem; color:var(--ink3); }
+
+    /* FAQ */
+    .faq-hdr { max-width:560px; margin-inline:auto; text-align:center; }
+    .faq-list { max-width:760px; margin:2.5rem auto 0; }
+    .faq-item { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:.6rem; overflow:hidden; }
+    .faq-q { width:100%; background:transparent; border:none; padding:1.15rem 1.5rem; text-align:left; font-size:.9rem; font-weight:600; color:var(--ink); cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:1rem; transition:background .15s; }
+    .faq-q:hover { background:var(--cream2); }
+    .faq-ico { width:26px; height:26px; background:var(--rose-bg); border:1px solid var(--rose-lt); border-radius:50%; color:var(--rose); display:flex; align-items:center; justify-content:center; font-size:1.1rem; font-weight:700; flex-shrink:0; transition:transform .28s,background .2s; }
+    .faq-item.open .faq-ico { transform:rotate(45deg); background:var(--rose); color:#fff; }
+    .faq-ans { display:grid; grid-template-rows:0fr; transition:grid-template-rows .28s ease; }
+    .faq-item.open .faq-ans { grid-template-rows:1fr; }
+    .faq-ans-in { overflow:hidden; padding:0 1.5rem; }
+    .faq-item.open .faq-ans-in { padding-bottom:1.15rem; }
+    .faq-ans p { font-size:.875rem; color:var(--ink3); line-height:1.72; }
+
+    /* CTA final */
+    .cta-final { background:linear-gradient(135deg,var(--rose-bg) 0%,var(--sage-bg) 100%); position:relative; overflow:hidden; }
+    .cta-final::before { content:'✦'; position:absolute; font-size:18rem; color:rgba(201,131,122,.05); top:-3rem; right:-3rem; pointer-events:none; }
+    .cta-inner { max-width:680px; margin-inline:auto; text-align:center; position:relative; }
+    .cta-actions { display:flex; flex-direction:column; align-items:center; gap:.85rem; margin-top:2rem; }
+
+    /* Location + footer */
+    .loc-strip { background:var(--ink); padding:1.5rem 0; }
+    .loc-items { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1rem 3rem; }
+    .loc-item { display:flex; align-items:center; gap:.6rem; font-size:.85rem; color:rgba(255,255,255,.65); }
+    .footer { background:var(--cream2); border-top:1px solid var(--border); padding:2.5rem 0; font-size:.8rem; color:var(--ink4); }
+    .footer-in { display:flex; flex-direction:column; align-items:center; gap:1.25rem; text-align:center; }
+    @media(min-width:768px){ .footer-in{flex-direction:row; justify-content:space-between; text-align:left;} }
+    .flinks { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; justify-content:center; }
+    .flinks a { color:var(--ink4); transition:color .2s; }
+    .flinks a:hover { color:var(--rose); }
+
+    .mt1{margin-top:.75rem} .mt2{margin-top:1.25rem}
+  </style>
+</head>
+<body>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/5511999999999?text=Olá! Quero agendar uma avaliação gratuita." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-tip">Agende pelo WhatsApp</span>
+  </a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-logo">
+        <div class="nav-logo-mark">✦</div>
+        Lumina Estética
+      </div>
+      <div class="nav-links">
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#depoimentos">Resultados</a>
+        <a href="#agendar">Contato</a>
+      </div>
+      <a href="#agendar" class="nav-cta">Avaliação gratuita</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-rating reveal">
+          <span class="hero-stars" style="color:var(--rose)">★★★★★</span>
+          4.9 · mais de 3.200 pacientes atendidas
+        </div>
+        <h1 class="display reveal mt1" style="margin-top:.75rem">
+          Sua pele merece <em>cuidado de verdade</em> — e resultados visíveis
+        </h1>
+        <p class="body-lg reveal d1 mt1">
+          Na Clínica Lumina, combinamos tecnologia de ponta com protocolos personalizados para entregar transformações reais — com conforto, segurança e carinho em cada sessão.
+        </p>
+        <div class="hero-actions reveal d2">
+          <a href="#agendar" class="btn-rose">Agendar avaliação gratuita</a>
+          <p class="micro">Jardins, São Paulo &nbsp;·&nbsp; Seg–Sáb 8h–20h</p>
+        </div>
+        <div class="hero-stats reveal d3">
+          <div class="stat-item"><div class="stat-num">3.2k+</div><div class="stat-lbl">pacientes atendidas</div></div>
+          <div class="stat-sep"></div>
+          <div class="stat-item"><div class="stat-num">98%</div><div class="stat-lbl">satisfação</div></div>
+          <div class="stat-sep"></div>
+          <div class="stat-item"><div class="stat-num">12</div><div class="stat-lbl">anos de clínica</div></div>
+          <div class="stat-sep"></div>
+          <div class="stat-item"><div class="stat-num">4</div><div class="stat-lbl">especialistas</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal d1">
+        <div class="clinic-card">
+          <div class="card-header">
+            <div class="ba-wrap">
+              <div class="ba-side ba-before">
+                <div class="face-b"></div>
+                <span class="ba-lbl">Antes</span>
+              </div>
+              <div class="ba-line"><div class="ba-ico">↔</div></div>
+              <div class="ba-side ba-after">
+                <div class="face-a"></div>
+                <span class="ba-lbl">Depois</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-row">
+              <div class="treat-badge">Bioestimulação facial</div>
+              <div class="open-badge"><div class="open-dot"></div>Vagas hoje</div>
+            </div>
+            <div style="font-size:.78rem;color:var(--ink3);margin-top:.85rem;margin-bottom:.5rem">Próximos horários disponíveis</div>
+            <div class="time-row">
+              <div class="tchip">09:30</div>
+              <div class="tchip on">11:00</div>
+              <div class="tchip">14:30</div>
+              <div class="tchip">16:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF BAR -->
+  <div class="proof-bar">
+    <div class="container proof-items">
+      <div class="proof-item"><div><div class="proof-num">Top 3</div><div>clínicas de SP 2024</div></div></div>
+      <div class="psep"></div>
+      <div class="proof-item"><div><div class="proof-num">ANVISA</div><div>todos os equipamentos</div></div></div>
+      <div class="psep"></div>
+      <div class="proof-item"><div><div class="proof-num">100%</div><div>produtos veganos</div></div></div>
+      <div class="psep"></div>
+      <div class="proof-item"><div><div class="proof-num">4.9/5</div><div>no Google</div></div></div>
+    </div>
+  </div>
+
+  <!-- TRATAMENTOS -->
+  <section class="section bg-cream2" id="tratamentos">
+    <div class="container">
+      <div class="treat-hdr reveal">
+        <div class="eyebrow">Nossos tratamentos</div>
+        <h2 class="h2 mt1">Protocolos <em>personalizados</em> para cada pele</h2>
+        <p class="body-lg mt2" style="margin-inline:auto;text-align:center">Cada tratamento começa com uma avaliação completa. Não vendemos pacotes genéricos — criamos o protocolo ideal para você.</p>
+      </div>
+      <div class="treat-grid">
+        <div class="treat-card reveal">
+          <span class="ttag">Facial</span>
+          <div class="tname">Bioestimulação Facial</div>
+          <p class="tdesc">Estimula a produção de colágeno para reduzir rugas e flacidez. Resultados progressivos e naturais, sem parecer "feito".</p>
+          <div class="ttime">60–90 min &nbsp;·&nbsp; 1–4 sessões</div>
+        </div>
+        <div class="treat-card reveal d1">
+          <span class="ttag">Premium</span>
+          <div class="tname">Harmonização Facial</div>
+          <p class="tdesc">Preenchimento e botox por médica especialista para realçar seus traços com naturalidade e precisão milimétrica.</p>
+          <div class="ttime">45–60 min &nbsp;·&nbsp; 1 sessão</div>
+        </div>
+        <div class="treat-card reveal d2">
+          <span class="ttag">Corporal</span>
+          <div class="tname">Lipo Enzimática</div>
+          <p class="tdesc">Redução de gordura localizada e celulite com enzimas ativas. Sem cirurgia, sem anestesia, sem afastamento.</p>
+          <div class="ttime">50 min &nbsp;·&nbsp; 6–10 sessões</div>
+        </div>
+        <div class="treat-card reveal">
+          <span class="ttag">Facial</span>
+          <div class="tname">Peeling Químico</div>
+          <p class="tdesc">Renovação celular profunda para manchas, poros e acne. Pele mais uniforme e radiante desde a 1ª sessão.</p>
+          <div class="ttime">40 min &nbsp;·&nbsp; 3–5 sessões</div>
+        </div>
+        <div class="treat-card reveal d1">
+          <span class="ttag">Tecnologia</span>
+          <div class="tname">HIFU Ultrassom Focado</div>
+          <p class="tdesc">Lifting sem cirurgia usando ultrassom de alta intensidade para firmar rosto, pescoço e colo em 1 única sessão anual.</p>
+          <div class="ttime">90 min &nbsp;·&nbsp; 1 sessão/ano</div>
+        </div>
+        <div class="treat-card reveal d2">
+          <span class="ttag">Corporal</span>
+          <div class="tname">Drenagem Linfática</div>
+          <p class="tdesc">Técnica manual profissional para retenção de líquidos, pós-operatório e bem-estar geral. Alívio imediato do inchaço.</p>
+          <div class="ttime">60 min &nbsp;·&nbsp; Semanal</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <a href="#agendar" class="btn-rose" style="margin-inline:auto">Ver todos os tratamentos →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section">
+    <div class="container">
+      <div class="steps-hdr reveal">
+        <div class="eyebrow">Do primeiro contato ao resultado</div>
+        <h2 class="h2 mt1">Como funciona na <em>Lumina</em></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item reveal">
+          <div class="step-circle">1</div>
+          <div class="step-title">Avaliação Gratuita</div>
+          <p class="step-desc">Consulta de 30 min para entender sua pele, objetivos e montar o protocolo ideal — sem pressão de venda.</p>
+        </div>
+        <div class="step-item reveal d1">
+          <div class="step-circle">2</div>
+          <div class="step-title">Protocolo Personalizado</div>
+          <p class="step-desc">Você recebe um plano com sequência, frequência e projeção de resultados realista para o seu caso.</p>
+        </div>
+        <div class="step-item reveal d2">
+          <div class="step-circle">3</div>
+          <div class="step-title">Tratamentos Premium</div>
+          <p class="step-desc">Sessões em ambiente aconchegante com tecnologia avançada e profissionais dedicadas exclusivamente a você.</p>
+        </div>
+        <div class="step-item reveal d3">
+          <div class="step-circle">4</div>
+          <div class="step-title">Acompanhamento Contínuo</div>
+          <p class="step-desc">Retornos e ajustes de protocolo ao longo do tempo. Sua pele evolui — e nós evoluímos com ela.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="section bg-rose" id="depoimentos">
+    <div class="container">
+      <div class="testi-hdr reveal">
+        <div class="eyebrow">Resultados reais</div>
+        <h2 class="h2 mt1">O que nossas pacientes <em>dizem</em></h2>
+        <p class="body-lg mt2" style="margin-inline:auto;text-align:center">Resultados que falam por si — nas palavras de quem viveu a transformação.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Fiz bioestimulação depois dos 45 anos achando que era tarde. Minha pele firmou e as pessoas ficam perguntando o que eu fiz — sem saber que foi procedimento. Natural demais."</p>
+          <div class="testi-result">✓ Lifting natural sem cirurgia</div>
+          <div class="testi-author">
+            <div class="testi-ava">PM</div>
+            <div><div class="testi-name">Paula Mendes</div><div class="testi-role">Empresária · 47 anos · São Paulo</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal d1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Lutava com acne adulta há anos. Depois do protocolo de peeling + LED da Lumina, minha pele está irreconhecível em 3 meses. Sinto confiança que não sentia desde os 20 anos."</p>
+          <div class="testi-result">✓ Acne controlada em 3 meses</div>
+          <div class="testi-author">
+            <div class="testi-ava">BL</div>
+            <div><div class="testi-name">Beatriz Lima</div><div class="testi-role">Advogada · 34 anos · Campinas</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal d2">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"O atendimento é completamente diferente. Não fui pressionada, minha avaliação foi honesta e o plano respeitou meu orçamento. Resultado incrível na lipo enzimática."</p>
+          <div class="testi-result">✓ −8cm de circunferência abdominal</div>
+          <div class="testi-author">
+            <div class="testi-ava">CR</div>
+            <div><div class="testi-name">Carla Rodrigues</div><div class="testi-role">Professora · 39 anos · São Paulo</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Fiz harmonização facial com a Dra. Ana e o resultado foi exatamente o que eu queria: natural, proporcional, sem exageros. Ela realça o que já existe — não te transforma em outra pessoa."</p>
+          <div class="testi-result">✓ Harmonização sem parecer feito</div>
+          <div class="testi-author">
+            <div class="testi-ava">JS</div>
+            <div><div class="testi-name">Júlia Souza</div><div class="testi-role">Designer · 29 anos · São Paulo</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal d1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Tive manchas por predisposição genética. Depois de 4 meses com o protocolo de vitamina C + peeling, minha pele está uniforme como nunca. As fotos do antes e depois me emocionaram."</p>
+          <div class="testi-result">✓ Manchas 90% reduzidas em 4 meses</div>
+          <div class="testi-author">
+            <div class="testi-ava">MF</div>
+            <div><div class="testi-name">Mariana Ferreira</div><div class="testi-role">Nutricionista · 42 anos · São Paulo</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal d2">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Indiquei a Lumina para minha mãe, minhas irmãs e amigas. Toda a família agora é paciente da clínica. O ambiente, o cuidado e os resultados são de outro nível em São Paulo."</p>
+          <div class="testi-result">✓ 6 familiares se tornaram pacientes</div>
+          <div class="testi-author">
+            <div class="testi-ava">TC</div>
+            <div><div class="testi-name">Tatiana Costa</div><div class="testi-role">Executiva · 51 anos · São Paulo</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="section" id="equipe">
+    <div class="container">
+      <div class="team-hdr reveal">
+        <div class="eyebrow">Nossa equipe</div>
+        <h2 class="h2 mt1">Especialistas que <em>cuidam de você</em></h2>
+        <p class="body-lg mt2" style="margin-inline:auto;text-align:center">Profissionais certificadas, em constante atualização, apaixonadas pelo que fazem.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo">AC</div>
+          <div class="team-name">Dra. Ana Clara</div>
+          <div class="team-role">Médica Esteticista</div>
+          <div class="team-crm">CRM 135.247 · SP</div>
+          <div class="team-tags"><span class="stag">Harmonização</span><span class="stag">Bioestimulação</span><span class="stag">HIFU</span></div>
+        </div>
+        <div class="team-card reveal d1">
+          <div class="team-photo">RV</div>
+          <div class="team-name">Renata Vasconcelos</div>
+          <div class="team-role">Biomédica Esteta</div>
+          <div class="team-crm">CRBM 18.924 · SP</div>
+          <div class="team-tags"><span class="stag">Peeling</span><span class="stag">Tratamento acne</span><span class="stag">LED</span></div>
+        </div>
+        <div class="team-card reveal d2">
+          <div class="team-photo">FM</div>
+          <div class="team-name">Fernanda Matos</div>
+          <div class="team-role">Esteticista Corporal</div>
+          <div class="team-crm">COREN 89.341 · SP</div>
+          <div class="team-tags"><span class="stag">Lipo enzimática</span><span class="stag">Drenagem</span></div>
+        </div>
+        <div class="team-card reveal d3">
+          <div class="team-photo">LC</div>
+          <div class="team-name">Larissa Campos</div>
+          <div class="team-role">Nutricionista Funcional</div>
+          <div class="team-crm">CRN 14.872 · SP</div>
+          <div class="team-tags"><span class="stag">Nutrição da pele</span><span class="stag">Anti-aging</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDAMENTO -->
+  <section class="section booking-section" id="agendar">
+    <div class="container">
+      <div class="booking-grid">
+        <div class="reveal">
+          <div class="book-eyebrow">Avaliação 100% gratuita</div>
+          <h2 class="book-title">Reserve seu horário e descubra o protocolo <em>ideal para você</em></h2>
+          <div class="book-perks">
+            <div class="book-perk"><div class="pchk">✓</div>Avaliação de pele completa sem custo</div>
+            <div class="book-perk"><div class="pchk">✓</div>Protocolo personalizado na mesma consulta</div>
+            <div class="book-perk"><div class="pchk">✓</div>Sem pressão de venda ou pacotes obrigatórios</div>
+            <div class="book-perk"><div class="pchk">✓</div>Horários de segunda a sábado, 8h às 20h</div>
+            <div class="book-perk"><div class="pchk">✓</div>Estacionamento conveniado no local</div>
+          </div>
+          <div class="book-urgency">
+            Apenas <strong style="color:#fff">8 horários de avaliação gratuita</strong> disponíveis por semana — agenda costuma fechar em 2 dias.
+          </div>
+        </div>
+
+        <div class="reveal d1">
+          <div class="bform">
+            <div id="form-wrap">
+              <div class="ftitle">Agende sua avaliação</div>
+              <p class="fsub">Preencha o formulário — nossa equipe entrará em contato em até 2 horas.</p>
+              <form id="bform" novalidate>
+                <div class="ffield">
+                  <label class="flabel" for="nome">Seu nome completo</label>
+                  <input class="finput" type="text" id="nome" placeholder="Ex: Maria Silva" required>
+                </div>
+                <div class="frow">
+                  <div class="ffield" style="margin-bottom:0">
+                    <label class="flabel" for="tel">WhatsApp</label>
+                    <input class="finput" type="tel" id="tel" placeholder="(11) 9 0000-0000" required>
+                  </div>
+                  <div class="ffield" style="margin-bottom:0">
+                    <label class="flabel" for="idade">Sua idade</label>
+                    <input class="finput" type="number" id="idade" placeholder="Ex: 35">
+                  </div>
+                </div>
+                <div class="ffield" style="margin-top:1rem">
+                  <label class="flabel" for="trat">Principal interesse</label>
+                  <select class="fselect" id="trat" required>
+                    <option value="" disabled selected>Selecione um tratamento</option>
+                    <option>Harmonização Facial</option>
+                    <option>Bioestimulação (colágeno)</option>
+                    <option>Peeling / Manchas / Acne</option>
+                    <option>HIFU (lifting sem cirurgia)</option>
+                    <option>Lipo Enzimática (corporal)</option>
+                    <option>Drenagem Linfática</option>
+                    <option>Não sei ainda — quero a avaliação</option>
+                  </select>
+                </div>
+                <div class="ffield">
+                  <label class="flabel" for="turno">Preferência de horário</label>
+                  <select class="fselect" id="turno">
+                    <option value="" disabled selected>Quando você prefere?</option>
+                    <option>Manhã (8h–12h)</option>
+                    <option>Tarde (13h–17h)</option>
+                    <option>Final de tarde (17h–20h)</option>
+                    <option>Sábado (qualquer horário)</option>
+                  </select>
+                </div>
+                <button type="submit" class="fsubmit">Garantir minha avaliação gratuita</button>
+                <p class="fmicro">Seus dados são protegidos · Não enviamos spam</p>
+              </form>
+            </div>
+            <div class="fsuccess" id="fsuccess">
+              <div class="fsuccess-icon" style="font-size:2rem;color:var(--rose)">✓</div>
+              <h3>Recebemos sua solicitação!</h3>
+              <p>Nossa equipe entrará em contato via WhatsApp em até 2 horas para confirmar seu horário. Te esperamos na Lumina.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="faq-hdr reveal">
+        <div class="eyebrow">Dúvidas frequentes</div>
+        <h2 class="h2 mt1">Tudo o que você precisa <em>saber</em></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">A avaliação é realmente gratuita e sem compromisso?<span class="faq-ico">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-in"><p>Sim, 100%. Nossa avaliação inicial é gratuita e sem nenhuma obrigação de contratar. Fazemos o mapeamento da sua pele, escutamos seus objetivos e apresentamos um protocolo — você decide se quer avançar, no seu tempo.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Os tratamentos são dolorosos?<span class="faq-ico">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-in"><p>A maioria dos procedimentos é muito confortável. Tratamentos injetáveis usam cremes anestésicos. O HIFU pode causar leve sensação de calor. Nossas especialistas são treinadas para garantir seu conforto em cada etapa.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Em quanto tempo verei resultados?<span class="faq-ico">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-in"><p>Depende do tratamento. Peeling e drenagem mostram resultado já na 1ª sessão. Bioestimulação e HIFU têm resultado progressivo em 30–90 dias. Harmonização tem resultado imediato. Na avaliação, daremos uma projeção honesta para o seu caso.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Vocês atendem plano de saúde?<span class="faq-ico">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-in"><p>Procedimentos estéticos não são cobertos por plano de saúde. Porém, oferecemos parcelamento em até 12× no cartão sem juros e descontos para pagamento à vista. Acreditamos que cuidar da sua pele precisa caber no seu orçamento.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Há contraindicações para os tratamentos?<span class="faq-ico">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-in"><p>Sim, alguns tratamentos têm contraindicações como gestação, doenças autoimunes ou uso de certos medicamentos. Por isso a avaliação inicial é essencial: nossos profissionais avaliam seu histórico e garantem que o protocolo seja seguro para você.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Como funciona o agendamento e cancelamento?<span class="faq-ico">+</span></button>
+          <div class="faq-ans"><div class="faq-ans-in"><p>Após o contato pelo formulário ou WhatsApp, nossa equipe confirma seu horário em até 2 horas. Cancelamentos podem ser feitos com até 24h de antecedência sem custo. Valorizamos seu tempo — e esperamos que você valorize o nosso.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section cta-final">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <div class="eyebrow" style="justify-content:center">Dê o primeiro passo</div>
+        <h2 class="h2 mt1">Sua pele mais bonita começa com <em>uma conversa</em></h2>
+        <p class="body-lg mt2" style="text-align:center;margin-inline:auto">Mais de 3.200 mulheres já confiaram na Lumina. A avaliação é gratuita, o protocolo é personalizado e o resultado é real.</p>
+        <div class="cta-actions">
+          <a href="#agendar" class="btn-rose" style="margin-inline:auto;max-width:460px;font-size:1rem;padding:1.1rem 2.8rem">Agendar avaliação gratuita agora</a>
+          <a href="https://wa.me/5511999999999" class="btn-outline" style="margin-inline:auto;max-width:460px" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <p class="micro">Rua Augusta, 1234 &nbsp;·&nbsp; Jardins, São Paulo &nbsp;·&nbsp; (11) 3456-7890</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION STRIP -->
+  <div class="loc-strip">
+    <div class="container loc-items">
+      <div class="loc-item">Rua Augusta, 1234 &nbsp;·&nbsp; Jardins, SP</div>
+      <div class="loc-item">(11) 3456-7890</div>
+      <div class="loc-item">Seg–Sex 8h–20h &nbsp;·&nbsp; Sáb 8h–17h</div>
+      <div class="loc-item">Estacionamento conveniado</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-in">
+      <div>
+        <p>© <span id="year"></span> Clínica Lumina Estética. CNPJ: 00.000.000/0001-00</p>
+        <p style="margin-top:.3rem">Todos os procedimentos realizados por profissionais habilitados. Resultados podem variar.</p>
+      </div>
+      <nav class="flinks">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">LGPD</a>
+        <a href="#agendar">Agendar</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const open = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!open) item.classList.add('open');
+      });
+    });
+
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Form
+    document.getElementById('bform').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const tel  = document.getElementById('tel').value.trim();
+      if (!nome || !tel) { document.getElementById('nome').focus(); return; }
+      document.getElementById('form-wrap').style.display = 'none';
+      document.getElementById('fsuccess').style.display  = 'block';
+    });
+
+    // Phone mask
+    document.getElementById('tel').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').slice(0,11);
+      if (v.length >= 7) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+      else if (v.length >= 3) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+      this.value = v;
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
